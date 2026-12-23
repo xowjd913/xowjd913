@@ -21,8 +21,8 @@ jobs:
           github_user_name: ${{ github.repository_owner }}
           github_token: ${{ secrets.METRICS_TOKEN }}
           outputs: |
-            dist/snake.svg?color_snake=#4f8a78&color_dots=#e8edf5,#c5d4ea,#9db8dc,#6b95d0,#4a6fa5
-            dist/snake-dark.svg?color_snake=#9bc4b4&color_dots=#1e2432,#2e4468,#4a6fa5,#6b95d0,#7ea6e0
+            dist/snake.svg?color_snake=#0a6b3f&color_dots=#e3e3e6,#c4c4c9,#96969c,#5c5c62,#111111
+            dist/snake-dark.svg?color_snake=#4cc38a&color_dots=#202225,#3c3f45,#6b6f76,#a3a6ac,#ecedee
 
       # METRICS_TOKEN must be able to read private repositories to count private work.
       - run: python3 scripts/stats.py dist/stats.svg

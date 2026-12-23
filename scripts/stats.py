@@ -58,18 +58,16 @@ rest = 100 - sum(p for _, p, _ in langs)
 if rest > 0.05:
     langs.append(("Other", rest, "#8b949e"))
 
-NEON = ["#7ea6e0", "#9bc4b4", "#b5cdf0", "#8b9be0", "#97a3b8", "#6f7b92"]
-VALUE = ["#7ea6e0", "#9bc4b4", "#7ea6e0"]
 W, x = 495, 25.0
 bar = ""
 for i, (_, pct, _) in enumerate(langs):
     w = (W - 50) * pct / 100
-    bar += f'<rect x="{x:.1f}" y="120" width="{w:.1f}" height="8" fill="{NEON[i]}"/>'
+    bar += f'<rect x="{x:.1f}" y="120" width="{max(w - 2, 1):.1f}" height="8" class="b{i}"/>'
     x += w
 legend = ""
 for i, (name, pct, _) in enumerate(langs[:5]):
     cx, cy = 25 + (i % 3) * 150, 150 + (i // 3) * 20
-    legend += f'<rect x="{cx}" y="{cy - 6}" width="10" height="10" rx="2" fill="{NEON[i]}"/><text x="{cx + 16}" y="{cy + 3}" class="l">{name} {pct:.1f}%</text>'
+    legend += f'<rect x="{cx}" y="{cy - 6}" width="10" height="10" rx="3" class="b{i}"/><text x="{cx + 16}" y="{cy + 3}" class="l">{name} {pct:.1f}%</text>'
 stats = [
     (f"{total:,}", "Contributions", f"{min(active)} – {max(active)}" if active else "-"),
     (f'{viewer["pullRequests"]["totalCount"]:,}', "Pull Requests", "authored"),
@@ -78,16 +76,23 @@ stats = [
 cells = ""
 for i, (value, title, sub) in enumerate(stats):
     cx = 25 + i * 150
-    cells += f'<text x="{cx}" y="64" class="v" fill="{VALUE[i]}" filter="url(#g)">{value}</text><text x="{cx}" y="84" class="t">{title}</text><text x="{cx}" y="100" class="s">{sub}</text>'
+    cells += f'<text x="{cx}" y="64" class="v">{value}</text><text x="{cx}" y="84" class="t">{title}</text><text x="{cx}" y="100" class="s">{sub}</text>'
 
-font = "'Segoe UI',Ubuntu,sans-serif"
+font = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',Ubuntu,sans-serif"
+
+
+def palette(card, line, ink, sub, bars):
+    fills = "".join(f".b{i}{{fill:{c}}}" for i, c in enumerate(bars))
+    return f".c{{fill:{card};stroke:{line}}}.h,.v,.t,.l{{fill:{ink}}}.s{{fill:{sub}}}{fills}"
+
+
+light = palette("#f8f8f9", "#cdcdd1", "#111111", "#515156", ["#111111", "#515156", "#7d7d84", "#a6a6ac", "#c4c4c9", "#d8d8dc"])
+dark = palette("#202225", "#2b2d31", "#ecedee", "#a3a6ac", ["#ecedee", "#b4b7bc", "#878b92", "#666a71", "#4a4d53", "#3a3d42"])
 svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="195" viewBox="0 0 {W} 195">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e2432"/><stop offset="1" stop-color="#171c28"/></linearGradient>
-<filter id="g" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="1.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<style>.h{{font:700 13px {font};fill:#b5cdf0;letter-spacing:2px}}.v{{font:800 26px {font}}}.t{{font:600 12px {font};fill:#dde3ee}}.s{{font:400 11px {font};fill:#97a3b8}}.l{{font:400 11px {font};fill:#dde3ee}}</style>
-<rect x="1" y="1" width="{W - 2}" height="193" rx="10" fill="url(#bg)" stroke="#7ea6e0" stroke-opacity=".7" stroke-width="1.5"/>
-<text x="25" y="30" class="h" filter="url(#g)">GITHUB ACTIVITY · INCL. PRIVATE</text>
-{cells}<clipPath id="r"><rect x="25" y="120" width="{W - 50}" height="8" rx="4"/></clipPath><g clip-path="url(#r)" filter="url(#g)">{bar}</g>{legend}
+<style>.h{{font:800 15px {font};letter-spacing:-.2px}}.v{{font:800 26px {font};letter-spacing:-.6px}}.t{{font:600 12px {font}}}.s{{font:400 11px {font}}}.l{{font:400 11px {font}}}{light}@media (prefers-color-scheme:dark){{{dark}}}</style>
+<rect x="1" y="1" width="{W - 2}" height="193" rx="18" class="c"/>
+<text x="25" y="31" class="h">GitHub activity</text><text x="{W - 25}" y="31" class="s" text-anchor="end">including private work</text>
+{cells}<clipPath id="r"><rect x="25" y="120" width="{W - 50}" height="8" rx="4"/></clipPath><g clip-path="url(#r)">{bar}</g>{legend}
 </svg>
 """
 with open(OUT, "w") as f:
