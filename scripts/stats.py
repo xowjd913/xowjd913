@@ -56,7 +56,7 @@ top = sorted(sizes.items(), key=lambda kv: -kv[1])[:5]
 langs = [(n, s * 100 / all_bytes, colors[n]) for n, s in top]
 rest = 100 - sum(p for _, p, _ in langs)
 if rest > 0.05:
-    langs.append(("Other", rest, "#8b949e"))
+    langs.append(("기타", rest, "#8b949e"))
 
 W, x = 495, 25.0
 bar = ""
@@ -69,16 +69,16 @@ for i, (name, pct, _) in enumerate(langs[:5]):
     cx, cy = 25 + (i % 3) * 150, 150 + (i // 3) * 20
     legend += f'<rect x="{cx}" y="{cy - 6}" width="10" height="10" rx="3" class="b{i}"/><text x="{cx + 16}" y="{cy + 3}" class="l">{name} {pct:.1f}%</text>'
 stats = [
-    (f"{total:,}", "Contributions", f"{min(active)} – {max(active)}" if active else "-"),
-    (f'{viewer["pullRequests"]["totalCount"]:,}', "Pull Requests", "authored"),
-    (f'{viewer["repositories"]["totalCount"]:,}', "Repositories", "incl. private"),
+    (f"{total:,}", "기여", f"{min(active)} – {max(active)}" if active else "-"),
+    (f'{viewer["pullRequests"]["totalCount"]:,}', "Pull Request", "직접 올린 것"),
+    (f'{viewer["repositories"]["totalCount"]:,}', "저장소", "비공개 포함"),
 ]
 cells = ""
 for i, (value, title, sub) in enumerate(stats):
     cx = 25 + i * 150
     cells += f'<text x="{cx}" y="64" class="v">{value}</text><text x="{cx}" y="84" class="t">{title}</text><text x="{cx}" y="100" class="s">{sub}</text>'
 
-font = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',Ubuntu,sans-serif"
+font = "-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Segoe UI','Malgun Gothic',Roboto,'Noto Sans KR','Noto Sans CJK KR',sans-serif"
 
 
 def palette(card, line, ink, sub, bars):
@@ -91,7 +91,7 @@ dark = palette("#202225", "#2b2d31", "#ecedee", "#a3a6ac", ["#ecedee", "#b4b7bc"
 svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="195" viewBox="0 0 {W} 195">
 <style>.h{{font:800 15px {font};letter-spacing:-.2px}}.v{{font:800 26px {font};letter-spacing:-.6px}}.t{{font:600 12px {font}}}.s{{font:400 11px {font}}}.l{{font:400 11px {font}}}{light}@media (prefers-color-scheme:dark){{{dark}}}</style>
 <rect x="1" y="1" width="{W - 2}" height="193" rx="18" class="c"/>
-<text x="25" y="31" class="h">GitHub activity</text><text x="{W - 25}" y="31" class="s" text-anchor="end">including private work</text>
+<text x="25" y="31" class="h">GitHub 활동</text><text x="{W - 25}" y="31" class="s" text-anchor="end">비공개 작업 포함</text>
 {cells}<clipPath id="r"><rect x="25" y="120" width="{W - 50}" height="8" rx="4"/></clipPath><g clip-path="url(#r)">{bar}</g>{legend}
 </svg>
 """
