@@ -134,7 +134,7 @@ def hero(t):
 
 def title(name, heading, sub):
     def draw(t):
-        return (text(2, 28, f"# {heading}", 22,t["ink"], 800, extra=' letter-spacing="-.6"') + text(W - 2, 27, sub, 13, t["sub"], anchor="end")
+        return (text(2, 28, f"# {heading}", 22, t["ink"], 800, extra=' letter-spacing="-.6"') + text(W - 2, 27, sub, 13, t["sub"], anchor="end")
                 + f'<path d="M0 43.5H{W}" stroke="{t["strong"]}"/>')
     write(f"title-{name}", 58, draw)
 

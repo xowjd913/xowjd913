@@ -8,7 +8,7 @@
 <br/><br/>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=unity,cs,dotnet,cpp,flutter,dart,python,rust,tauri,js,firebase,git&perline=12&theme=dark" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=unity%2Ccs%2Cdotnet%2Ccpp%2Cflutter%2Cdart%2Cpython%2Crust%2Ctauri%2Cjs%2Cfirebase%2Cgit&perline=12&theme=dark" />
   <img src="https://skillicons.dev/icons?i=unity,cs,dotnet,cpp,flutter,dart,python,rust,tauri,js,firebase,git&perline=12&theme=light" alt="Unity, C#, .NET, C++, Flutter, Dart, Python, Rust, Tauri, JavaScript, Firebase, Git" />
 </picture>
 
